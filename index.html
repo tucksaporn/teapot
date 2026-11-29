@@ -90,6 +90,9 @@ function layout(first){
   const B = Math.max(120, Math.min(W*0.2, H*0.27));
   const mugW = B*0.6;
   ms = mugW / MG.w; ts = (B*1.55) / TP.w; U = B/250;
+  // phones (tall screens): same size, but sit the scene higher, around the middle of the screen
+  const portrait = H > W*1.1;
+  if (portrait) tableY = Math.round(H*0.46 + TP.h*ts*0.5);
   if (first){ mug.x = W/2 - (mugW + 14*U + TP.w*ts)/2; placeHome(); }
   else {
     mug.x = mug.x/ow*W;
@@ -98,7 +101,7 @@ function layout(first){
   // centred under the mug and teapot, 10 cm (≈378 CSS px) lower, but never off the bottom of the frame
   // then about 1 cm (≈38 CSS px) back up, always staying below the table line
   customScale && customScale();
-  document.getElementById('ctrls').style.top = Math.max(tableY + 20*U, Math.min(tableY + 34*U + 378, H - 48) - 38) + 'px';
+  document.getElementById('ctrls').style.top = portrait ? (tableY + 44*U + 18) + 'px' : Math.max(tableY + 20*U, Math.min(tableY + 34*U + 378, H - 48) - 38) + 'px';
 }
 const mugTop = () => tableY - MG.h*ms;
 const mugCX = () => mug.x + (custom ? mugWidth() : MG.w*ms)/2;
